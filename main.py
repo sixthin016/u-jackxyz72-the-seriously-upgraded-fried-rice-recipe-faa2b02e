@@ -66,6 +66,9 @@ def check(text):
         raise ValueError("recipe must give variation ideas")
     if text.count("Tips:") != 1:
         raise ValueError("recipe must give three tips")
+    for marker in ("(1)", "(2)", "(3)"):
+        if marker not in text:
+            raise ValueError("recipe must give tip %s" % marker)
     return True
 
 
